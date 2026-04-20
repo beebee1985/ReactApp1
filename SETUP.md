@@ -1,6 +1,7 @@
 # Setup Instructions for ReactApp1
 
 ## Current Status
+
 ✅ Project structure created
 ✅ All code implemented and commented
 ✅ Git repository initialized
@@ -9,6 +10,7 @@
 ## Next Steps
 
 ### 1. Install Dependencies
+
 Before running the application, install the required packages:
 
 ```bash
@@ -17,6 +19,7 @@ npm install
 ```
 
 ### 2. Run the Development Server
+
 After dependencies are installed, start the development server:
 
 ```bash
@@ -28,6 +31,7 @@ The application will be available at `http://localhost:5173`
 ### 3. Set Up GitHub Repository
 
 #### Create a new repository on GitHub:
+
 1. Go to https://github.com/new
 2. Repository name: **ReactApp1**
 3. Keep it public or private (your choice)
@@ -35,6 +39,7 @@ The application will be available at `http://localhost:5173`
 5. Click "Create repository"
 
 #### Connect your local repository to GitHub:
+
 ```bash
 git remote add origin https://github.com/YOUR_USERNAME/ReactApp1.git
 git branch -M main
@@ -44,7 +49,9 @@ git push -u origin main
 Replace `YOUR_USERNAME` with your actual GitHub username.
 
 ### 4. Submit to Instructor
+
 Send the link to your GitHub repository via Microsoft Teams or email:
+
 ```
 https://github.com/YOUR_USERNAME/ReactApp1.git
 ```
@@ -99,17 +106,20 @@ ReactApp1/
 ## How the Application Works
 
 ### Timer Implementation
+
 - Uses `useEffect` hook to manage interval
 - Updates every 1000ms (1 second)
 - Properly cleaned up on unmount or when stopped
 
 ### State Management
+
 - `taskName` - Current task input value
 - `isActive` - Whether session is running
 - `seconds` - Current timer value
 - `completedSessions` - Array of finished sessions
 
 ### Session Logging
+
 - Each session gets unique ID (timestamp)
 - Stores task name, duration, and completion time
 - Displayed in reverse chronological order
@@ -117,11 +127,13 @@ ReactApp1/
 ## Build and Deploy
 
 ### Build for Production
+
 ```bash
 npm run build
 ```
 
 ### Preview Production Build
+
 ```bash
 npm run preview
 ```

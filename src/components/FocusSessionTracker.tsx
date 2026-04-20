@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
-import { FocusSession } from '../types';
-import './FocusSessionTracker.css';
+import { useState, useEffect, useRef } from "react";
+import { FocusSession } from "../types";
+import "./FocusSessionTracker.css";
 
 /**
  * FocusSessionTracker Component
  * Main component for tracking focus sessions
- * 
+ *
  * Features:
  * - Start a new focus session with a task name
  * - Display a live timer counting seconds
@@ -14,17 +14,19 @@ import './FocusSessionTracker.css';
  */
 const FocusSessionTracker = () => {
   // State for the current task name input
-  const [taskName, setTaskName] = useState<string>('');
-  
+  const [taskName, setTaskName] = useState<string>("");
+
   // State for whether a session is currently active
   const [isActive, setIsActive] = useState<boolean>(false);
-  
+
   // State for the current timer value in seconds
   const [seconds, setSeconds] = useState<number>(0);
-  
+
   // State for storing completed sessions
-  const [completedSessions, setCompletedSessions] = useState<FocusSession[]>([]);
-  
+  const [completedSessions, setCompletedSessions] = useState<FocusSession[]>(
+    [],
+  );
+
   // Ref to store the interval ID for cleanup
   const intervalRef = useRef<number | null>(null);
 
@@ -60,8 +62,8 @@ const FocusSessionTracker = () => {
    * Validates that a task name is provided
    */
   const handleStart = () => {
-    if (taskName.trim() === '') {
-      alert('Please enter a task name before starting.');
+    if (taskName.trim() === "") {
+      alert("Please enter a task name before starting.");
       return;
     }
     setIsActive(true);
@@ -88,7 +90,7 @@ const FocusSessionTracker = () => {
     // Reset the form
     setIsActive(false);
     setSeconds(0);
-    setTaskName('');
+    setTaskName("");
   };
 
   /**
@@ -99,7 +101,7 @@ const FocusSessionTracker = () => {
   const formatTime = (totalSeconds: number): string => {
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
   /**
@@ -126,7 +128,7 @@ const FocusSessionTracker = () => {
       {/* Session Input Section */}
       <div className="tracker-card">
         <h2>Current Session</h2>
-        
+
         <div className="input-group">
           <label htmlFor="task-input">Task Name:</label>
           <input
@@ -149,18 +151,15 @@ const FocusSessionTracker = () => {
         {/* Control Buttons */}
         <div className="button-group">
           {!isActive ? (
-            <button 
-              onClick={handleStart} 
+            <button
+              onClick={handleStart}
               className="btn btn-start"
-              disabled={taskName.trim() === ''}
+              disabled={taskName.trim() === ""}
             >
               Start Session
             </button>
           ) : (
-            <button 
-              onClick={handleStop} 
-              className="btn btn-stop"
-            >
+            <button onClick={handleStop} className="btn btn-stop">
               Stop Session
             </button>
           )}
@@ -177,9 +176,11 @@ const FocusSessionTracker = () => {
       {/* Completed Sessions List */}
       <div className="tracker-card">
         <h2>Completed Sessions ({completedSessions.length})</h2>
-        
+
         {completedSessions.length === 0 ? (
-          <p className="empty-state">No completed sessions yet. Start your first focus session!</p>
+          <p className="empty-state">
+            No completed sessions yet. Start your first focus session!
+          </p>
         ) : (
           <div className="sessions-list">
             {completedSessions.map((session) => (

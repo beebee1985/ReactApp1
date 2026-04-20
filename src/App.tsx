@@ -1,5 +1,5 @@
-import FocusSessionTracker from './components/FocusSessionTracker'
-import './App.css'
+import FocusSessionTracker from "./components/FocusSessionTracker";
+import "./App.css";
 
 /**
  * Main App component
@@ -16,7 +16,7 @@ function App() {
         <FocusSessionTracker />
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
